@@ -62,6 +62,7 @@ RÉA structures maintenance around four domains — **Structure/Organisation**, 
 
 
 ## RÉA — SKILLs for AI-Assisted Software Maintenance
+more at:[https://github.com/InnovAIte-Slovakia/WP6-REA-skills](https://github.com/InnovAIte-Slovakia/WP6-REA-skills)
 
 The official scope of Deliverable D6.4 was framed around AI-assisted refactoring of source code in non-typed languages and deployed system monitoring. In practice, we found that maintenance cannot be confined to refactoring alone, nor to typed versus untyped distinctions. The work evolved into a broader set of **SKILLs** — reusable, human-guided AI capabilities that address the full spectrum of changes, related to software maintenance across the four domains: Software STRUCTURE/ORGANISATION, Software CHANGES, Software PROBLEMS, and Software EVALUATION (defined above). 
 
@@ -75,7 +76,7 @@ The SKILL architecture rests on four layers:
 
 Rather than aiming for exhaustive coverage across every language and every maintenance scenario, the implementation demonstrates representative capabilities across selected languages and domains. Where one language illustrates a particular concept well, another may demonstrate a different one. The result is a proof-of-concept ecosystem accompanied by case studies, design documentation, and technical reports. All SKILLs and supporting tools are published under open licenses (MIT), referencing third-party dependencies where applicable, so the full chain remains open and reusable.
 
-**Deliverable**: Skills are published as separate repository [rea-skills](https://gitlab01.example.com/ai/rea-skills)
+**Deliverable**: Skills are published as separate repository [rea-skills](https://github.com/InnovAIte-Slovakia/WP6-REA-skills)
 
 ### Rationale for languages choice
 
@@ -105,7 +106,8 @@ The approaches are of course not uniform across the tooling chains. Many agents 
 
 In RÉA, **we propose a combined architecture** that addresses this gap. Rather than prescribing a single universal strategy, we select and combine textual, AST-search, and AST-manipulation approaches based on the task at hand, compare and document the outcomes.
 
-## RÉA - Eval
+## RÉA - Eval 
+more at: [https://github.com/InnovAIte-Slovakia/WP6-REA-eval-metrics](https://github.com/InnovAIte-Slovakia/WP6-REA-eval-metrics).
 
 This part of our research and work is focused on evaluation in SDLC, specifically related to metrics applicable for code readability. The evaluation domain is the fourth pillar of the RÉA ecosystem — alongside Structure/Organisation, Changes, and Problems — and addresses the question: *how do we know whether a maintenance intervention actually improved the system?*
 
@@ -113,7 +115,7 @@ This part of our research and work is focused on evaluation in SDLC, specificall
 
 Traditional code metrics — lines of code, cyclomatic complexity, LCOM, fan-in/fan-out — are structural proxies. They measure properties of the code's shape (nesting depth, branch count, coupling) but say nothing about whether a developer can actually read the code. A method with low cyclomatic complexity can still be impenetrable if its identifiers are abbreviations (`calcMthRev` vs. `calculateMonthlyRevenue`), its comments are stale, or its control-flow blocks discuss unrelated topics.
 
-The RÉA-Eval work addresses this gap by implementing and extending the **Scalabrino et al. textual readability metrics**. The implementation, published at [`rea-eval-metrics`](https://github.com/InnovAIte-Slovakia/WP6-REA-eval-metrics), provides a multi-language, tree-sitter-backed implementation of nine metrics — eight derived from Scalabrino et al. 2018 and one original contribution — with full preprocessing transparency.
+The RÉA-Eval work addresses this gap by implementing and extending the **Scalabrino et al. textual readability metrics**. The implementation, published at [`rea-eval-metrics`](https://github.com/InnovAIte-Slovakia/WP6-REA-eval-metrics), provides a multi-language, tree-sitter-backed implementation of nine metrics — eight derived from Scalabrino et al. 2018 and one original contribution — with full preprocessing transparency. *Traditional metrics* live as audit skills and tools in [WP6-REA-skills](https://github.com/InnovAIte-Slovakia/WP6-REA-skills).
 
 ### Currently Implemented Metrics
 
@@ -176,7 +178,7 @@ This is the kind of targeted, metric-grounded diagnosis that distinguishes the a
 
 ### Position Within RÉA
 
-The RÉA-Eval component closes the maintenance loop: a metric reveals a problem (Evaluation), a pattern suggests a solution (Structure), a refactoring implements it (Changes), and re-evaluation confirms the result (Evaluation). The implementation provides a unit-aware, tree-sitter-backed, preprocessing-transparent tool that can diagnose naming pathologies, documentation failures, and structural incoherence — with full interpretability from CST node to final metric score.
+The RÉA-Eval component closes the maintenance loop: a metric reveals a potential problem (Evaluation), a pattern suggests a solution (Structure), a refactoring implements it (Changes), and re-evaluation confirms the result (Evaluation). The implementation provides a unit-aware, tree-sitter-backed, preprocessing-transparent tool that can diagnose naming pathologies, documentation failures, and structural incoherence — with full interpretability from CST node to final metric score.
 
 **Reference**: The full implementation, technical guide, metrics breakdown, and literature synthesis are available at [`rea-eval-metrics`](https://github.com/InnovAIte-Slovakia/WP6-REA-eval-metrics).
 
